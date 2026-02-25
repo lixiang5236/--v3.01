@@ -1,0 +1,331 @@
+.body {
+    font-family: "Microsoft YaHei", sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  // 深色模式
+  .darkMode {
+    background: linear-gradient(135deg, #0a1527 0%, #1a2942 100%);
+    position: relative;
+  
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48Y2lyY2xlIGN4PSIyIiBjeT0iMiIgcj0iMSIgZmlsbD0iIzAwYThmZiIgZmlsbC1vcGFjaXR5PSIwLjEiLz48L3N2Zz4=');
+      opacity: 0.3;
+      z-index: 0;
+    }
+  
+    .loginContainer {
+      background: rgba(16, 31, 58, 0.8);
+      border: 1px solid #1a3979;
+      box-shadow: 0 0 30px rgba(0, 150, 255, 0.15),
+                  0 0 50px rgba(0, 150, 255, 0.1);
+    }
+  
+    .loginTitle {
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0, 150, 255, 0.5);
+    }
+  
+    .inputGroup {
+      input {
+        background: rgba(16, 31, 58, 0.6);
+        border: 1px solid #1e4176;
+        color: #fff;
+  
+        &:focus {
+          border-color: #00a8ff;
+          box-shadow: 0 0 15px rgba(0, 168, 255, 0.3);
+        }
+      }
+    }
+  
+    .themeSwitchBtn {
+      background: rgba(30, 65, 118, 0.8);
+      border: 1px solid rgba(26, 57, 121, 0.5);
+    }
+  
+    .switchSlider {
+      background: #ffffff;
+      left: 44px;
+    }
+  
+    .loginBtn {
+      background: linear-gradient(45deg, #0088ff, #00a8ff);
+      color: #fff;
+  
+      &:hover {
+        background: linear-gradient(45deg, #0077ee, #0099ee);
+        box-shadow: 0 0 20px rgba(0, 168, 255, 0.4);
+      }
+    }
+  
+    .rememberForgot {
+      color: #7a8ca5;
+    }
+  
+    .forgotBtn {
+      color: #00a8ff;
+    }
+  
+    .modal {
+      background: #1a2942;
+      color: #fff;
+      border: 1px solid #1a3979;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+    }
+  
+    .modalClose {
+      background: #00a8ff;
+      color: #fff;
+    }
+  }
+  
+  // 浅色模式
+  .lightMode {
+    background: linear-gradient(135deg, #e8f0ff 0%, #f5f9ff 100%);
+    position: relative;
+  
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48Y2lyY2xlIGN4PSIyIiBjeT0iMiIgcj0iMSIgZmlsbD0iIzRhOTBlMiIgZmlsbC1vcGFjaXR5PSIwLjEiLz48L3N2Zz4=');
+      opacity: 0.3;
+      z-index: 0;
+    }
+  
+    .loginContainer {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e1e8f5;
+      box-shadow: 0 0 30px rgba(74, 144, 226, 0.1),
+                  0 0 50px rgba(74, 144, 226, 0.05);
+    }
+  
+    .loginTitle {
+      color: #1a2942;
+    }
+  
+    .inputGroup {
+      input {
+        background: #fff;
+        border: 1px solid #e1e8f5;
+        color: #1a2942;
+  
+        &:focus {
+          border-color: #4a90e2;
+          box-shadow: 0 0 15px rgba(74, 144, 226, 0.2);
+        }
+      }
+    }
+  
+    .themeSwitchBtn {
+      background: rgba(225, 232, 245, 0.8);
+      border: 1px solid rgba(74, 144, 226, 0.3);
+    }
+  
+    .switchSlider {
+      background: #ffffff;
+      left: 4px;
+    }
+  
+    .loginBtn {
+      background: linear-gradient(45deg, #4a90e2, #357abd);
+      color: #fff;
+  
+      &:hover {
+        background: linear-gradient(45deg, #357abd, #2868a9);
+        box-shadow: 0 0 20px rgba(74, 144, 226, 0.3);
+      }
+    }
+  
+    .rememberForgot {
+      color: #5c6f8a;
+    }
+  
+    .forgotBtn {
+      color: #4a90e2;
+    }
+  
+    .modal {
+      background: #fff;
+      color: #1a2942;
+      border: 1px solid #e1e8f5;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    }
+  
+    .modalClose {
+      background: #4a90e2;
+      color: #fff;
+    }
+  }
+  
+  // 通用样式
+  .loginContainer {
+    width: 500px;
+    padding: 50px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 1;
+  }
+  
+  .loginTitle {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 28px;
+  }
+  
+  .inputGroup {
+    margin-bottom: 25px;
+  
+    input {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+  }
+  
+  .themeSwitch {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 2;
+  }
+  
+  .themeSwitchBtn {
+    width: 80px;
+    height: 40px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  
+  .themeIcon {
+    font-size: 20px;
+    z-index: 1;
+  }
+  
+  .switchSlider {
+    position: absolute;
+    top: 4px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    transition: 0.3s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  }
+  
+  .loginBtn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+  }
+  
+  .rememberForgot {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    align-items: center;
+  
+    label {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+  
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  
+  .forgotBtn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: inherit;
+    text-decoration: none;
+  
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  
+  .errorMessage {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+    min-height: 20px;
+  }
+  
+  .modalBackdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .modal {
+    padding: 25px;
+    border-radius: 10px;
+    z-index: 1000;
+    text-align: center;
+    min-width: 300px;
+  
+    p {
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+  }
+  
+  .modalClose {
+    margin-top: 20px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+  
+    &:hover {
+      opacity: 0.9;
+    }
+  }
